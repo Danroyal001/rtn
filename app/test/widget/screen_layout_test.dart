@@ -1,7 +1,7 @@
 // Since Dartvel 0.13.2 every page's scrollbar stays on screen. A screen's
 // scrolling area has to reach the edge of the window, with the side margins
 // inside it, or the scrollbar is drawn over the content's right edge.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rtn_app/dartvel_client/dartvel_client.dart';
 import 'package:rtn_app/styles/theme.dart';

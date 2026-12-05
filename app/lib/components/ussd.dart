@@ -1,6 +1,6 @@
 // A phone's dial pad for RTN's USSD services. Every key is a button with a
 // name, and the keyboard works too.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../dartvel_client/dartvel_client.dart';
 import '../services/remote.dart';

@@ -1,6 +1,6 @@
 // The pieces every MyRTN screen is built from. Each control has a tooltip and
 // a name a screen reader announces; each heading is a heading.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../dartvel_client/dartvel_client.dart';
 import '../styles/theme.dart';

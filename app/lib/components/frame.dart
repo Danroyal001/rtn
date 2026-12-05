@@ -1,6 +1,6 @@
 // The frame around every screen: MyRTN's bar and navigation for subscribers,
 // the console's for the operator, and nothing but the brand on sign-in.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../dartvel_client/dartvel_client.dart';
 import '../services/account.dart';

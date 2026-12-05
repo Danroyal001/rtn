@@ -1,5 +1,5 @@
 // The home screen: what is left on the line, what to do next.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../dartvel_client/dartvel_client.dart';
 import '../services/money.dart';
