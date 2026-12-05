@@ -19,8 +19,13 @@ final class SelfCare {
   final MockPay pay;
 
   /// On a demo server the sign-in code is shown on the page, since nobody
-  /// holds the handset it was sent to.
+  /// holds the handset it was sent to. Only for lines in the 0999 test range
+  /// ([testRangePrefix]): a line an operator adds with any other number never
+  /// has its code shown, on a demo or not.
   final bool demo;
+
+  /// The demo network's own numbers: 0999 xxx xxxx, or 234999xxxxxxx.
+  static const String testRangePrefix = '234999';
 
   static SelfCare? _shared;
 
@@ -56,7 +61,7 @@ final class SelfCare {
     final String? msisdn = internationalNumber(typed);
     if (msisdn == null) return _bad('invalid_msisdn', 'That is not a phone number.');
     final Reply<CodeSent> sent = await core.requestOtp(msisdn);
-    if (!sent.ok || !demo) return sent;
+    if (!sent.ok || !demo || !msisdn.startsWith(testRangePrefix)) return sent;
     // The code went out by SMS. On a demo, read it back from the SMS centre.
     await core.deliverSms();
     final Reply<Inbox> log = await core.smsLog(50);

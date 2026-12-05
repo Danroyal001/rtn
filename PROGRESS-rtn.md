@@ -3,11 +3,38 @@
 Public repository (MIT). Commits as `Danroyal001 <danroyaleffiong@gmail.com>`, no AI trailers.
 No secrets and no paths from anybody's machine in the repo.
 
+## State on 2026-12-05
+
+- **Branch `agent/dartvel-3.47.27`** (PR, base `main`): the app on **Dartvel 3.47.27** (`dartvel upgrade --project`
+  from 0.13.18; analyzer clean, no source changes needed beyond the entry point). `lib/main.dart` is now
+  `void main() => DV.run();` (3.47 reads the launch arguments itself).
+- **Hosted demo network: https://rtn.sigmadev.digital** (MyRTN at `/`, operator console at `/operator`). One web-server
+  binary with the Rust core loaded in process (`RTN_CORE_LIB`), 50 seeded demo lines and the traffic simulator, behind
+  nginx and Cloudflare. Everything is simulated: no SMS or telecom traffic leaves the server.
+- **Demo sign-in codes are shown on the page only for the 0999 test range** (`234999…`). A line an operator adds with
+  any other number never has its code shown (`SelfCare.testRangePrefix`, test in `test/server/selfcare_test.dart`).
+  The core still allows one code per number every 30 s and five wrong tries per code.
+- **Android:** `dartvel build android --split-per-abi` with a release key (`DARTVEL_ANDROID_*` variables) gives
+  armeabi-v7a 16.5 MB, arm64-v8a 19.1 MB, x86_64 20.6 MB, minSdk 24, targetSdk 36. `prodBackendHost` is now the hosted
+  network, so the phone app signs in and works against it. 3.47 refuses to sign a release with the debug key.
+
+## Open problems, rechecked on 3.47.27 (2026-12-05)
+
+- **Signed-in pages are server-rendered now, but without their data.** A signed-out request for `/my` or `/console`
+  gets a 302 to the sign-in page on the server (no guarded HTML leaks). Signed in, `/my` comes back as a real page
+  frame ("Home", "Loading…") instead of the bare splash, and the balance appears once Flutter takes over. Rendering a
+  guarded page's data per request is still a Dartvel gap.
+- **Signed-out `/console` still goes to `/signin`**, not `/operator`: one sign-in page per app (`dartvel.auth.pages.signIn`).
+- **Tab still skips the number field on `/signin`.** Headless Chrome, 3.47.27: Tab goes top bar home link, theme switch,
+  the Flutter view, "Send me a code", the view again. The field is reachable by click or tap. Needs a Dartvel fix.
+- The build reports 24 DV-CONV-003 convention warnings (`SizedBox`/`Row` in `lib/components/console.dart` and others),
+  older code that 3.47 now flags.
+
 ## State on 2026-11-03
 
 - **Milestones 1 and 2: merged** (PRs #1 plan, #2 core, #3 tweet link, #4 MyRTN on Dartvel 0.12.2).
   The old `m1-app` branch was superseded by #4 and is not merged on its own.
-- **Branch `m1-finish`** (PR, base `main`): the app on **Dartvel 0.13.18** with the one-line
+- **Branch `m1-finish`** (PR #5, merged): the app on **Dartvel 0.13.18** with the one-line
   `DV.run(args)` entry (`@DVBoot` registers the theme choice, `@DVAppRoot` wraps the generated
   router in `RtnApp`), the browser walkthrough and screenshots (`docs/screens/m1/`), and the
   milestone 3 spike below.

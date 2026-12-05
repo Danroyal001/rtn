@@ -15,6 +15,10 @@ private networks, and it uses no operator's name, logo or colours: RTN is teal a
 
 More in [docs/screens](docs/screens/).
 
+**Try it:** [rtn.sigmadev.digital](https://rtn.sigmadev.digital) runs the demo network. Sign in as any of
+`0999 000 0001` to `0999 000 0050`; there is no real SMS, so the demo shows the sign-in code on the page (only
+for these test numbers). Everything on it is simulated.
+
 ## What is in it
 
 | Part | Where | Written in |
@@ -23,7 +27,7 @@ More in [docs/screens](docs/screens/).
 | A durable node: every change journalled before it is answered, replayed exactly on restart | `rtn_core::node` | Rust |
 | HTTP API and the `rtn` CLI | `core/crates/rtn-api`, `core/crates/rtn-cli` | Rust |
 | C ABI for in-process callers | `core/crates/rtn-ffi` | Rust |
-| **MyRTN**, the self-service app, and the operator console | [`app/`](app/) | [Dartvel](https://dartvel.dev) 0.13.18 |
+| **MyRTN**, the self-service app, and the operator console | [`app/`](app/) | [Dartvel](https://dartvel.dev) 3.47.27 |
 
 MyRTN is what an operator's self-care app does: sign in with your number and a code sent by SMS;
 see airtime, a data meter and every bundle; buy data for yourself or as a gift; recharge with a

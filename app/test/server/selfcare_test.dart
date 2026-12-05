@@ -52,6 +52,14 @@ void main() {
     expect(garbage.code, 'invalid_msisdn');
   });
 
+  test('a demo server shows the code only for lines in the 0999 test range', () async {
+    final Reply<Subscriber> real = await console.addSubscriber('08031234567', 'Real Line', '1234', '');
+    expect(real.ok, isTrue, reason: real.message);
+    final Reply<CodeSent> sent = await care.sendCode('08031234567');
+    expect(sent.ok, isTrue, reason: sent.message);
+    expect(sent.result.demoCode, isEmpty);
+  });
+
   test('the status says how many lines the network has', () async {
     final Reply<Done> status = await care.status();
     expect(status.result.message, '5 subscribers');
