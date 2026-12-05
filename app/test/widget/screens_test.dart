@@ -1,11 +1,12 @@
 // Every screen builds, in light and dark, at phone and desktop widths, with
 // no backend to answer it: the loading state and the refusal state both have
 // to draw. A screen that throws here would ship a blank page.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rtn_app/dartvel_client/dartvel_client.dart';
 import 'package:rtn_app/styles/theme.dart';
+import 'package:dartvel_flutter/testing.dart';
 
 Future<void> show(
   WidgetTester tester,
@@ -84,20 +85,20 @@ void main() {
   testWidgets('controls carry tooltips and names', (WidgetTester tester) async {
     final SemanticsHandle semantics = tester.ensureSemantics();
     await show(tester, const SignInScreen());
-    expect(find.byTooltip('Send me a code: send a sign-in code by SMS to this number'), findsOneWidget);
+    expect(find.dvTooltip('Send me a code: send a sign-in code by SMS to this number'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('^Send me a code')), findsOneWidget);
     await show(tester, const UssdScreen());
     for (final String key in <String>['1', '5', '*', '#']) {
-      expect(find.byTooltip('Press $key'), findsOneWidget);
+      expect(find.dvTooltip('Press $key'), findsOneWidget);
     }
-    expect(find.byTooltip('Call: dial this code'), findsOneWidget);
+    expect(find.dvTooltip('Call: dial this code'), findsOneWidget);
     semantics.dispose();
   });
 
   testWidgets('the dial pad types what is pressed', (WidgetTester tester) async {
     await show(tester, const UssdScreen());
     for (final String key in <String>['*', '1', '2', '3', '#']) {
-      await tester.tap(find.byTooltip('Press $key'));
+      await tester.tap(find.dvTooltip('Press $key'));
       await tester.pump();
     }
     expect(find.text('*123#'), findsWidgets);
@@ -129,7 +130,7 @@ void main() {
       });
       await tester.pump();
       expect(tester.takeException(), isNull);
-      expect(find.byTooltip(RegExp('Switch to (dark|light) mode')), findsOneWidget);
+      expect(find.dvTooltip(RegExp('Switch to (dark|light) mode')), findsOneWidget);
     });
   }
 
@@ -158,9 +159,9 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
     await tester.pump();
-    await tester.tap(find.byTooltip('Switch to dark mode'));
+    await tester.tap(find.dvTooltip('Switch to dark mode'));
     await tester.pumpAndSettle();
-    expect(find.byTooltip('Switch to light mode'), findsOneWidget);
+    expect(find.dvTooltip('Switch to light mode'), findsOneWidget);
     expect(router.routerDelegate.currentConfiguration.uri.path, '/signin');
   });
 }

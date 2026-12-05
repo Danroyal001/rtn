@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// RTN's colours: deep teal with a rust accent, on an off-white or a
 /// near-black page. Nothing yellow, and no other operator's colours.

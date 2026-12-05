@@ -12,6 +12,7 @@ platforms:
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.11.1
   flutter_web_plugins:
     sdk: flutter
   go_router: ^14.2.0

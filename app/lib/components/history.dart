@@ -1,5 +1,5 @@
 // Every transaction on the line, and a receipt for each.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../dartvel_client/dartvel_client.dart';
 import '../services/money.dart';

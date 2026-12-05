@@ -1,5 +1,5 @@
 // Recharging: a scratch-card voucher, or a card through the payment provider.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../dartvel_client/dartvel_client.dart';
 import '../services/money.dart';
