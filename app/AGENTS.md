@@ -162,10 +162,10 @@ An application reads the signal and waits; it does not drive the machinery.
 
 ## MyRTN in this repository
 
-How this app applies the rules above, and where Dartvel leaves a gap. The app is on Dartvel 0.13.18;
+How this app applies the rules above, and where Dartvel leaves a gap. The app is on Dartvel 3.47.27;
 the generated block above is refreshed by the next `dartvel dev`.
 
-- `lib/main.dart` is `void main(List<String> args) => DV.run(args);`. The theme choice is registered
+- `lib/main.dart` is `void main() => DV.run();`. The theme choice is registered
   by an app-only `@DVBoot` hook and `@DVAppRoot` wraps the generated router in `RtnApp`
   (`lib/components/app.dart`), so the router is made once and a theme switch keeps the page.
 - Pages are one line in `lib/pages/**`; screens are `@DVFunctionalWidget`s in `lib/components/`.
