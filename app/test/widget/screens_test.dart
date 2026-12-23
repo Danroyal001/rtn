@@ -35,6 +35,7 @@ void main() {
 
   final Map<String, Widget> screens = <String, Widget>{
     'welcome': const WelcomeScreen(),
+    'privacy': const PrivacyScreen(),
     'sign in': const SignInScreen(),
     'console sign in': const ConsoleSignInScreen(),
     'home': const HomeScreen(),
@@ -163,5 +164,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.dvTooltip('Switch to light mode'), findsOneWidget);
     expect(router.routerDelegate.currentConfiguration.uri.path, '/signin');
+  });
+
+  testWidgets('the privacy page names who runs MyRTN, how to have data deleted, and that cards are test only', (
+    WidgetTester tester,
+  ) async {
+    await show(tester, const PrivacyScreen(), width: 360);
+    expect(find.textContaining('SigmaDev Digital'), findsWidgets);
+    expect(find.textContaining('info@sigmadev.digital'), findsWidgets);
+    expect(find.textContaining('test card'), findsWidgets);
   });
 }

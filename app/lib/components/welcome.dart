@@ -34,6 +34,7 @@ Widget _welcomeScreen(BuildContext context) {
             ),
           ),
           const TextLink(DVRoutes.operator, 'Operator console', tooltip: 'Sign in to the RTN operator console'),
+          const TextLink(DVRoutes.privacy, 'Privacy', tooltip: 'Privacy: what the MyRTN demo keeps'),
         ], spacing: 16),
       ],
       spacing: 14,
