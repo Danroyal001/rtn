@@ -36,6 +36,8 @@ flutter:
 
 dartvel:
   org: dev.rtn
+  app:
+    id: dev.rtn.rtn_app
   backendHost: 127.0.0.1
   backendPort: 8740
   devBackendHost: http://localhost:8740
