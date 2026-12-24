@@ -170,7 +170,7 @@ Widget _dataMeter(BuildContext context, {required Balance balance}) {
                   strokeWidth: 9,
                   backgroundColor: colors.surfaceContainerHighest,
                   semanticsLabel: 'Data left',
-                  semanticsValue: dataSize(left),
+                  semanticsValue: '${(left == 0 ? 0 : share.clamp(0.04, 1) * 100).round()}',
                 ),
               ),
               Icon(Icons.signal_cellular_alt, color: colors.primary),
