@@ -8,8 +8,9 @@ import 'package:rtn_app/dartvel_client/dartvel_client.dart';
 import 'package:rtn_app/styles/theme.dart';
 import 'package:dartvel_flutter/testing.dart';
 
+/// Tall enough that the lazily built front page lays out every band, down to the last way in.
 Future<void> show(WidgetTester tester, Widget screen, {required Brightness brightness, required double width}) async {
-  tester.view.physicalSize = Size(width, 2400);
+  tester.view.physicalSize = Size(width, 6000);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.runAsync(() async {
