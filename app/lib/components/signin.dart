@@ -6,6 +6,7 @@ import '../services/account.dart';
 import '../services/money.dart';
 import '../services/remote.dart';
 import '../services/wire.dart';
+import '../styles/theme.dart';
 
 @DVFunctionalWidget()
 Widget _signInScreen(BuildContext context) {
@@ -49,9 +50,10 @@ Widget _signInScreen(BuildContext context) {
   }
 
   final CodeSent? waiting = sent.value;
-  return Screen(<Widget>[
-    const SizedBox(height: 12),
-    Center(child: DVBox.image(DVAsset.icon, alt: 'RTN logo', width: 72, height: 72)),
+  final double width = MediaQuery.sizeOf(context).width;
+  final bool wide = width >= 880;
+  final List<Widget> form = <Widget>[
+    if (!wide) DVBox(DVBox.image(DVAsset.icon, alt: 'RTN logo', width: 56, height: 56), const DVModifier().align(Alignment.centerLeft)),
     const PageTitle('Sign in to MyRTN', subtitle: 'Your balance, data, recharges and more, for your RTN line.'),
     Panel(<Widget>[
       if (waiting == null) ...<Widget>[
@@ -105,5 +107,77 @@ Widget _signInScreen(BuildContext context) {
     ]),
     const DVText('Signing in uses your number only: no password. RTN will never ask you for your code.')
         .modifier(const DVModifier().fontSize(13).color(colors.onSurfaceVariant)),
-  ], maxWidth: 460);
+  ];
+  final Widget formColumn = DVBox.list(form, spacing: 16, crossAlign: DVCrossAlign.stretch);
+  final double gutter = width < 480 ? 16 : 32;
+  return DVBox.scrollableList(<Widget>[
+    DVBox(
+      DVBox(
+        wide
+            ? DVBox.row(<Widget>[
+                const Expanded(child: SmsFromRtn()),
+                DVBox(null, const DVModifier().width(56)),
+                DVBox(formColumn, const DVModifier().width(440)),
+              ], crossAlign: DVCrossAlign.center)
+            : DVBox.list(<Widget>[formColumn, const SmsFromRtn()], spacing: 28),
+        const DVModifier().maxWidth(wide ? 1040 : 460).centered(),
+      ),
+      DVModifier()
+          .paddingOnly(left: gutter, right: gutter, top: wide ? 64 : 20, bottom: 40)
+          .gradient(
+            RadialGradient(
+              center: const Alignment(-0.7, -1.2),
+              radius: 1.4,
+              colors: <Color>[RtnColors.teal.withValues(alpha: 0.22), colors.surface],
+            ),
+          ),
+    ),
+  ]);
+}
+
+/// Beside the form: the SMS RTN sends, as a phone shows it, and how the demo
+/// network signs people in. The same teal world as the front page.
+@DVFunctionalWidget()
+Widget _smsFromRtn(BuildContext context) {
+  final ColorScheme colors = Theme.of(context).colorScheme;
+  final bool dark = Theme.of(context).brightness == Brightness.dark;
+  final bool wide = MediaQuery.sizeOf(context).width >= 880;
+  return DVBox.list(
+    <Widget>[
+      if (wide) DVBox.image(DVAsset.icon, alt: 'RTN logo', width: 64, height: 64),
+      if (wide)
+        DVText('Your number is your key.').modifier(
+          const DVModifier().fontSize(38).lineHeight(1.1).letterSpacing(-0.8).fontWeight(FontWeight.w800),
+        ),
+      DVBox.list(
+        <Widget>[
+          DVBox.row(<Widget>[
+            Icon(Icons.sms_outlined, size: 16, color: RtnColors.tealLight),
+            Expanded(
+              child: DVText('RTN · now').modifier(
+                DVModifier().fontSize(12).letterSpacing(0.6).fontWeight(FontWeight.w700).color(Colors.white.withValues(alpha: 0.8)),
+              ),
+            ),
+          ], spacing: 8),
+          DVText('Your MyRTN code is ••••••. It works for 5 minutes. RTN will never ask you for this code.').modifier(
+            const DVModifier().fontSize(16).lineHeight(1.45).color(Colors.white),
+          ),
+        ],
+        spacing: 8,
+        modifier: DVModifier()
+            .padding(18)
+            .maxWidth(420)
+            .rounded(22)
+            .backgroundColor(dark ? RtnColors.tealDeep : RtnColors.teal)
+            .border(Border.all(color: RtnColors.tealLight.withValues(alpha: 0.35))),
+      ),
+      DVText(
+        'Demo network: sign in as any line from 0999 000 0001 to 0999 000 0050. There is no real SMS, '
+        'so the code shows on this page.',
+      ).modifier(DVModifier().fontSize(14).lineHeight(1.5).color(colors.onSurfaceVariant)),
+      const TextLink(DVRoutes.index, 'What MyRTN does', tooltip: 'Back to the MyRTN front page'),
+    ],
+    spacing: 16,
+    crossAlign: DVCrossAlign.start,
+  );
 }
