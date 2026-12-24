@@ -218,25 +218,22 @@ Widget _sampleLine(BuildContext context) {
       ),
       DVBox.row(
         <Widget>[
-          SizedBox.square(
-            dimension: 76,
-            child: Stack(
-              alignment: Alignment.center,
-              children: <Widget>[
-                SizedBox.square(
-                  dimension: 76,
-                  child: CircularProgressIndicator(
-                    value: (weeklyLeft + bonusLeft) / (1024 * mb + bonusLeft),
-                    strokeWidth: 8,
-                    backgroundColor: colors.surfaceContainerHighest,
-                    semanticsLabel: 'Data left',
-                    semanticsValue: dataSize(weeklyLeft + bonusLeft),
-                  ),
-                ),
-                Icon(Icons.signal_cellular_alt, color: colors.primary),
-              ],
+          DVBox.stack(<Widget>[
+            DVBox(
+              CircularProgressIndicator(
+                value: (weeklyLeft + bonusLeft) / (1024 * mb + bonusLeft),
+                strokeWidth: 8,
+                backgroundColor: colors.surfaceContainerHighest,
+                semanticsLabel: 'Data left',
+                semanticsValue: '${((weeklyLeft + bonusLeft) / (1024 * mb + bonusLeft) * 100).round()}',
+              ),
+              const DVModifier().width(76).height(76),
             ),
-          ),
+            DVBox(
+              Icon(Icons.signal_cellular_alt, color: colors.primary),
+              const DVModifier().width(76).height(76).align(Alignment.center),
+            ),
+          ], modifier: const DVModifier().width(76).height(76)),
           Expanded(
             child: DVBox.list(<Widget>[
               DVText('Data').modifier(DVModifier().color(colors.onSurfaceVariant)),

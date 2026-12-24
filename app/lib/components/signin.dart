@@ -60,7 +60,7 @@ Widget _signInScreen(BuildContext context) {
         Field(
           'Your RTN number',
           hint: '0999 000 0001',
-          helper: 'We will send a 6-digit code to this number by SMS.',
+          helper: 'We text a 6-digit code to this number.',
           value: number.read(),
           onChanged: (String v) => number.value = v,
           onSubmitted: sendCode,
@@ -123,6 +123,7 @@ Widget _signInScreen(BuildContext context) {
         const DVModifier().maxWidth(wide ? 1040 : 460).centered(),
       ),
       DVModifier()
+          .minHeight(MediaQuery.sizeOf(context).height - 64)
           .paddingOnly(left: gutter, right: gutter, top: wide ? 64 : 20, bottom: 40)
           .gradient(
             RadialGradient(
