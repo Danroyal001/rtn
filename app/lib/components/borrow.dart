@@ -46,7 +46,7 @@ Widget _borrowScreen(BuildContext context) {
   final Reply<Outcome>? done = result.value;
   final int? units = parseNaira(choice.value);
   return Screen(<Widget>[
-    const PageTitle('Borrow airtime', subtitle: 'Airtime now, repaid from your next recharge with a 10% service fee.'),
+    const PageTitle('Borrow airtime', subtitle: 'Get airtime now. Your next recharge pays it back, plus a 10% service fee.'),
     Panel(<Widget>[
       DVBox.wrapLine(<Widget>[
         Stat('You owe', naira(b.loan), tooltip: 'Taken from your next recharge'),

@@ -56,7 +56,7 @@ Widget _homeScreen(BuildContext context) {
           DVRoutes.myborrow,
           'Borrow',
           icon: Icons.handshake_outlined,
-          tooltip: 'Borrow airtime now, repay later',
+          tooltip: 'Borrow airtime now and repay it with a 10% fee',
           detail: 'Up to ${nairaShort(b.loanLimit)}',
         ),
         LinkTile(

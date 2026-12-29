@@ -28,7 +28,7 @@ const List<(String, String)> privacySections = <(String, String)>[
     'Cards',
     'Card recharges go to MockPay, a pretend payment service. No money moves and nothing is charged. '
         'Use a test card number only, never a real bank card. The demo keeps only the last 4 digits of the '
-        'card number; the full number and the security code are not saved.',
+        'card number. The full number and the security code are not saved.',
   ),
   (
     'No advertising or tracking',
@@ -41,7 +41,7 @@ const List<(String, String)> privacySections = <(String, String)>[
   (
     'Your choices',
     'Do not type anything personal into the demo. To have something removed, or to ask what we hold, '
-        'email info@sigmadev.digital and name the test number you used; we do it within 30 days.',
+        'email info@sigmadev.digital and name the test number you used. We do it within 30 days.',
   ),
   (
     'The law',
@@ -57,8 +57,8 @@ Widget _privacyScreen(BuildContext context) {
     const PageTitle(
       'Privacy',
       subtitle:
-          'Last updated 23 December 2026. Short version: MyRTN is a demo with test numbers and test cards; '
-          'keep personal details out of it.',
+          'Last updated 23 December 2026. In short: MyRTN is a demo. It uses test numbers and test cards. '
+          'Do not type personal details into it.',
     ),
     for (final (String heading, String body) in privacySections)
       DVBox.list(<Widget>[

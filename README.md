@@ -1,11 +1,11 @@
 # RTN
 
-A playful but genuinely working mini mobile-network operator stack: a Rust core and Dartvel apps.
+A small mobile network that really works, built for fun: a Rust core and Dartvel apps.
 
-RTN exists because [someone said a telco should just be rewritten in Rust](https://x.com/uthman_dev/status/2110243209444298778). So we did. RTN is an independent open-source project and is not affiliated with any mobile network operator.
+RTN exists because [someone said a telco should just be rewritten in Rust](https://x.com/uthman_dev/status/2110243209444298778). So we did. RTN is an independent open-source project. It is not linked to any mobile network operator.
 
-Its numbers (`0999 …`, `234999…`) and SIMs (MCC 999) sit in ranges set aside for testing and
-private networks, and it uses no operator's name, logo or colours: RTN is teal and rust.
+Its numbers (`0999 …`, `234999…`) and SIMs (MCC 999) are in ranges set aside for testing and
+private networks. It uses no operator's name, logo or colours. RTN is teal and rust.
 
 ![MyRTN home screen](docs/screens/my-home-1280-light.png)
 
@@ -16,7 +16,7 @@ private networks, and it uses no operator's name, logo or colours: RTN is teal a
 More in [docs/screens](docs/screens/).
 
 **Try it:** [rtn.sigmadev.digital](https://rtn.sigmadev.digital) runs the demo network. Sign in as any of
-`0999 000 0001` to `0999 000 0050`; there is no real SMS, so the demo shows the sign-in code on the page (only
+`0999 000 0001` to `0999 000 0050`. No real SMS is sent, so the demo shows the sign-in code on the page (only
 for these test numbers). Everything on it is simulated.
 
 ## What is in it
@@ -27,14 +27,24 @@ for these test numbers). Everything on it is simulated.
 | A durable node: every change journalled before it is answered, replayed exactly on restart | `rtn_core::node` | Rust |
 | HTTP API and the `rtn` CLI | `core/crates/rtn-api`, `core/crates/rtn-cli` | Rust |
 | C ABI for in-process callers | `core/crates/rtn-ffi` | Rust |
-| **MyRTN**, the self-service app, and the operator console | [`app/`](app/) | [Dartvel](https://dartvel.dev) 3.47.27 |
+| **MyRTN**, the self-service app, and the operator console | [`app/`](app/) | [Dartvel](https://dartvel.dev) 3.50.13 |
 
-MyRTN is what an operator's self-care app does: sign in with your number and a code sent by SMS;
-see airtime, a data meter and every bundle; buy data for yourself or as a gift; recharge with a
-voucher or a card; send airtime or share data; borrow; collect and spend loyalty points; read
-every transaction with a receipt; get notifications; chat to care; dial `*123#`; and manage the
-line, the PIN and the SIM. The console runs the network: live traffic and money, subscribers,
-the catalogue, vouchers, the care desk, the SMS centre and the ledger.
+MyRTN does what a mobile operator's self-care app does. You can:
+
+- sign in with your number and a code sent by SMS
+- see your airtime, a data meter and every bundle
+- buy data for yourself or for someone else
+- recharge with a voucher or a card
+- send airtime or share data
+- borrow airtime
+- collect and spend loyalty points
+- see every transaction with a receipt
+- read notifications and chat to customer care
+- dial `*123#`
+- manage your line, PIN and SIM
+
+The operator console runs the network. It shows live traffic and money, and it manages
+subscribers, the catalogue, vouchers, the care desk, the SMS centre and the ledger.
 
 The plan and what milestones 1 and 2 became are in [docs/PLAN.md](docs/PLAN.md). Every route and
 the core's RPC are in [docs/API.md](docs/API.md).
@@ -51,11 +61,11 @@ You need Rust (stable), Flutter 3.47+ with Dart 3.13+, the Dartvel CLI
 ```
 
 Then open **http://127.0.0.1:8740/**, sign in as any of `0999 000 0001` to `0999 000 0050`
-(the demo shows the SMS code on the page; transfers on lines 0001 to 0005 use PIN `1234`), or go
-to **/operator** with the console password `demo.sh` prints. MockPay's card `4242 4242 4242 4242`
-is approved and `4000 0000 0000 0002` is declined; no real money moves.
+(the demo shows the SMS code on the page, and transfers on lines 0001 to 0005 use PIN `1234`). Or go
+to **/operator** with the console password that `demo.sh` prints. MockPay's card `4242 4242 4242 4242`
+is approved and `4000 0000 0000 0002` is declined. No real money moves.
 
-The network lives in `.demo/network` and survives a restart; delete `.demo/` for a fresh one.
+The network is saved in `.demo/network` and survives a restart. Delete `.demo/` to start fresh.
 
 ## How it fits together
 

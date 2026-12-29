@@ -1,7 +1,7 @@
 # MyRTN
 
 The self-service app for RTN lines, and the RTN operator console, in one
-[Dartvel](https://dartvel.dev) 3.47.27 application. It runs as a web-server binary (the backend,
+[Dartvel](https://dartvel.dev) 3.50.13 application. It runs as a web-server binary (the backend,
 the web app and server-side rendering in one file) and builds for Android.
 
 ## What a subscriber can do
@@ -16,8 +16,8 @@ the web app and server-side rendering in one file) and builds for Android.
 | `/my/borrow` | Borrow airtime, repaid from the next recharge with a 10% fee |
 | `/my/history` | Every transaction, filterable, with a receipt for each (`/my/history/<n>`) |
 | `/my/rewards` | Spend loyalty points on bonus data |
-| `/my/notifications` | What RTN has said: receipts, gifts, codes, alerts |
-| `/my/support` | Chat to RTN care: an assistant at once, an agent when one answers |
+| `/my/notifications` | Messages from RTN: receipts, gifts, codes, alerts |
+| `/my/support` | Chat to RTN care. The assistant answers right away; an agent takes over when they reply |
 | `/my/messages` | Send and read SMS, held at the SMS centre while the other phone is off |
 | `/my/ussd` | A dial pad for `*123#`, `*312#`, `*303#`, `*321*…#`, `*555*PIN#` |
 | `/my/account` | Name, plan, PIN, SIM swap, suspending a lost line, the simulated handset |

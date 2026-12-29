@@ -12,7 +12,7 @@ decision changes, it changes here.
   page. No yellow, no other operator's name, logo, tagline or USSD branding.
 - Currency: minor units (`u64`, kobo-like), shown as `₦` with two decimals. Phone numbers are
   Nigerian-shaped (`234…`) because the joke is Nigerian, but the number ranges are RTN's own
-  test range (`2349990000000`–`2349999999999`), which no real operator uses.
+  test range (`2349990000000` to `2349999999999`), which no real operator uses.
 
 ## Milestone 1
 

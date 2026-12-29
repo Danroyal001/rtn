@@ -38,7 +38,7 @@ Widget _rewardsScreen(BuildContext context) {
     ], accent: true),
     if (done != null)
       done.ok
-          ? Notice('Enjoy your ${dataSize(done.result.detail.dataBytes)} of bonus data.', tone: 'good')
+          ? Notice('You got ${dataSize(done.result.detail.dataBytes)} of bonus data.', tone: 'good')
           : Notice(done.message),
     const SectionTitle('Spend your points'),
     for (final Reward r in l.rewards)
@@ -94,7 +94,7 @@ Widget _notificationsScreen(BuildContext context) {
   }
 
   return Screen(<Widget>[
-    const PageTitle('Notifications', subtitle: 'What RTN has told you: receipts, gifts, codes and alerts.'),
+    const PageTitle('Notifications', subtitle: 'Messages from RTN: receipts, gifts, codes and alerts.'),
     if (reply.result.unread > 0)
       ActionButton(
         'Mark all ${reply.result.unread} as read',
@@ -146,7 +146,7 @@ Widget _supportScreen(BuildContext context) {
   }
 
   return Screen(<Widget>[
-    const PageTitle('Support', subtitle: 'Chat to RTN care. Our assistant answers at once; ask for an agent any time.'),
+    const PageTitle('Support', subtitle: 'Chat to RTN care. Our assistant answers right away. You can ask for an agent any time.'),
     if (reply == null)
       const Loading(label: 'Loading the conversation')
     else if (!reply.ok)
@@ -266,7 +266,7 @@ Widget _messagesScreen(BuildContext context) {
   return Screen(<Widget>[
     const PageTitle(
       'Messages',
-      subtitle: 'SMS on your line. A message waits at the SMS centre while the other phone is off.',
+      subtitle: 'SMS on your line. If the other phone is off, your message waits at the SMS centre.',
     ),
     Panel(<Widget>[
       Field('To', hint: '0999 000 0002', value: to.read(), onChanged: (String v) => to.value = v),

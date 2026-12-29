@@ -31,12 +31,12 @@ const List<(String, String)> ussdHelp = <(String, String)>[
 
 /// Everything else a line can do in MyRTN.
 const List<(IconData, String, String)> lineServices = <(IconData, String, String)>[
-  (Icons.bolt_outlined, 'Recharge', 'A voucher PIN or a card, for any RTN number.'),
-  (Icons.swap_horiz, 'Send airtime and data', 'To any RTN line, confirmed with your PIN.'),
-  (Icons.handshake_outlined, 'Borrow', 'Airtime now, repaid from your next recharge.'),
-  (Icons.card_giftcard, 'Rewards', 'A point for every ₦10, spent on bonus data.'),
-  (Icons.receipt_long_outlined, 'History and receipts', 'Every transaction, with a receipt for each.'),
-  (Icons.support_agent, 'Support', 'An assistant at once, an agent when you ask.'),
+  (Icons.bolt_outlined, 'Recharge', 'Use a voucher PIN or a bank card, for any RTN number.'),
+  (Icons.swap_horiz, 'Send airtime and data', 'To any RTN line. You confirm with your PIN. Sending airtime costs ₦10.'),
+  (Icons.handshake_outlined, 'Borrow', 'Get airtime now. Your next recharge pays it back, plus a 10% fee.'),
+  (Icons.card_giftcard, 'Rewards', 'Get 1 point for every ₦10. Spend points on bonus data.'),
+  (Icons.receipt_long_outlined, 'History and receipts', 'A receipt for every transaction.'),
+  (Icons.support_agent, 'Support', 'The assistant answers right away. Ask for an agent any time.'),
 ];
 
 @DVFunctionalWidget()
@@ -55,10 +55,10 @@ Widget _welcomeScreen(BuildContext context) {
 
   final Widget words = DVBox.list(
     <Widget>[
-      DVText('MYRTN · YOUR LINE').modifier(
+      DVText('MYRTN').modifier(
         const DVModifier().fontSize(12).letterSpacing(1.4).fontWeight(FontWeight.w800).color(colors.secondary),
       ),
-      DVText('Your line, at a glance.').modifier(
+      DVText('Your airtime and data in one place.').modifier(
         DVModifier()
             .fontSize(width < 600 ? 38 : 52)
             .lineHeight(1.05)
@@ -68,8 +68,8 @@ Widget _welcomeScreen(BuildContext context) {
       ),
       DVBox(
         DVText(
-          'Airtime, every bundle and when it runs out, in one look. Buy data, recharge, send airtime or '
-          'borrow when you are short. Sign in with your number; we text you a code.',
+          'See your airtime, your bundles and when each one ends. Buy data, recharge, send airtime, or '
+          'borrow airtime when you run low. Sign in with your number. We text you a code.',
         ).modifier(DVModifier().fontSize(width < 600 ? 16.5 : 18).lineHeight(1.5).color(colors.onSurfaceVariant)),
         const DVModifier().maxWidth(520),
       ),
@@ -116,17 +116,17 @@ Widget _welcomeScreen(BuildContext context) {
     band(
       DVBox.list(
         <Widget>[
-          DVText('Your number is all you need.').modifier(
+          DVText('Sign in with just your number.').modifier(
             DVModifier().fontSize(width < 600 ? 26 : 32).fontWeight(FontWeight.w800).letterSpacing(-0.5).semanticHeading(2),
           ),
-          DVText('No password: we text a code to your RTN line, and RTN will never ask you for it.')
+          DVText('There is no password. We text a code to your RTN line. RTN will never ask you for that code.')
               .modifier(DVModifier().fontSize(16).lineHeight(1.5).color(colors.onSurfaceVariant)),
           DVBox(null, const DVModifier().height(4)),
           const WayIn(signedIn: false, label: 'Sign in with your number'),
           DVBox(null, const DVModifier().height(16)),
           DVText(
-            'RTN is an independent, open-source demo network. It is not affiliated with any mobile operator, '
-            'and its numbers (0999…) are in a range set aside for testing.',
+            'RTN is an independent, open-source demo network. It is not linked to any mobile operator. '
+            'Its numbers (0999…) are in a range set aside for testing.',
           ).modifier(DVModifier().fontSize(13).lineHeight(1.45).color(colors.onSurfaceVariant)),
         ],
         spacing: 10,
@@ -278,10 +278,10 @@ Widget _dialACode(BuildContext context) {
   );
   return DVBox.list(
     <Widget>[
-      DVText('No data? Dial a code').modifier(
+      DVText('Dial a code when you have no data').modifier(
         DVModifier().fontSize(wide ? 32 : 26).fontWeight(FontWeight.w800).letterSpacing(-0.5).color(Colors.white).semanticHeading(2),
       ),
-      DVText('From any RTN line, on any phone. No app and no data needed.').modifier(
+      DVText('It works from any RTN line on any phone. You need no app and no data.').modifier(
         DVModifier().fontSize(16).lineHeight(1.5).color(Colors.white.withValues(alpha: 0.8)),
       ),
       DVBox(null, const DVModifier().height(8)),
@@ -290,7 +290,7 @@ Widget _dialACode(BuildContext context) {
       else
         DVBox.list(<Widget>[for (final (String dial, String meaning) in ussdHelp) code(dial, meaning)], spacing: 0),
       DVBox(null, const DVModifier().height(4)),
-      DVText('In MyRTN, the USSD dial pad runs the same menus.').modifier(
+      DVText('The dial pad in MyRTN runs the same menus.').modifier(
         DVModifier().fontSize(14).color(RtnColors.tealLight),
       ),
     ],
@@ -340,7 +340,7 @@ Widget _bundleShelf(BuildContext context) {
       DVText('Data bundles').modifier(
         DVModifier().fontSize(width < 600 ? 26 : 32).fontWeight(FontWeight.w800).letterSpacing(-0.5).semanticHeading(2),
       ),
-      DVText('Daily to monthly, for you or as a gift to another RTN line.').modifier(
+      DVText('Bundles last from 1 to 30 days. Buy one for yourself or for another RTN line.').modifier(
         DVModifier().fontSize(16).lineHeight(1.5).color(colors.onSurfaceVariant),
       ),
       DVBox(null, const DVModifier().height(8)),
@@ -375,7 +375,7 @@ Widget _lineServices(BuildContext context) {
   );
   return DVBox.list(
     <Widget>[
-      DVText('Everything else on your line').modifier(
+      DVText('More you can do on your line').modifier(
         DVModifier().fontSize(width < 600 ? 26 : 32).fontWeight(FontWeight.w800).letterSpacing(-0.5).semanticHeading(2),
       ),
       DVBox(null, const DVModifier().height(8)),

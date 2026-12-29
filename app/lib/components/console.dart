@@ -40,7 +40,7 @@ Widget _consoleSignInScreen(BuildContext context) {
       ActionButton('Sign in', tooltip: 'Sign in to the operator console', busy: busy.value, onPressed: signIn),
       if (problem.value.isNotEmpty) Notice(problem.value),
     ]),
-    const Empty('The password is set on the server as RTN_CONSOLE_PASSWORD; demo.sh prints it.'),
+    const Empty('The password is RTN_CONSOLE_PASSWORD on the server. demo.sh prints it.'),
   ], maxWidth: 420);
 }
 
@@ -764,7 +764,7 @@ Widget _careDeskScreen(BuildContext context) {
   return Screen(<Widget>[
     const PageTitle(
       'Care',
-      subtitle: 'Conversations waiting for an answer come first. Replying takes over from the assistant.',
+      subtitle: 'Chats that need an answer come first. When you reply, you take over from the assistant.',
     ),
     if (reply == null)
       const Loading()
@@ -843,7 +843,7 @@ Widget _smsLogScreen(BuildContext context) {
   final Reply<Inbox>? reply = log.value;
   final ColorScheme colors = Theme.of(context).colorScheme;
   return Screen(<Widget>[
-    const PageTitle('SMS centre', subtitle: 'The latest 100 messages. Queued ones wait for the phone to come back on.'),
+    const PageTitle('SMS centre', subtitle: 'The latest 100 messages. A queued message waits until the phone is back on.'),
     if (reply == null)
       const Loading()
     else if (!reply.ok)
