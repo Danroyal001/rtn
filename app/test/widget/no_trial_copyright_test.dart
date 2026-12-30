@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rtn_app/dartvel_client/dartvel_client.dart';
+import 'package:rtn_app/components/privacy.dart' show privacySections;
 import 'package:rtn_app/styles/theme.dart';
 
 void main() {
