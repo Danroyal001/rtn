@@ -68,6 +68,8 @@ Widget _appFrame(BuildContext context, Widget child) {
       TopBar(console: console, signingIn: signingIn, wide: wide, path: path),
       if (wide && !signingIn) NavStrip(console: console, path: path),
       Expanded(child: child),
+      // The company notice under every public page (front page, sign-in, console sign-in, privacy).
+      if (signingIn || path == DVRoutes.privacy.path) const CompanyNotice(),
       if (!wide && !signingIn) BottomNav(console: console, path: path),
     ], spacing: 0),
   );
@@ -215,5 +217,27 @@ Widget _bottomNav(BuildContext context, {required bool console, required String 
     modifier: const DVModifier()
         .backgroundColor(Theme.of(context).brightness == Brightness.dark ? RtnColors.night : Colors.white)
         .border(Border(top: BorderSide(color: colors.outlineVariant.withValues(alpha: 0.6)))),
+  );
+}
+
+/// Where the copyright notice points. RTN has no tools page of its own, so the tools index.
+const String companyToolsPage = 'https://tools.sigmadev.digital/';
+
+/// "© <year> SigmaDev Digital Ltd": a real link (same tab) to the SigmaDev tools page.
+@DVFunctionalWidget()
+Widget _companyNotice(BuildContext context) {
+  final ColorScheme colors = Theme.of(context).colorScheme;
+  const String label = 'SigmaDev Digital Ltd: more apps';
+  return DVBox(
+    DVNavLink.external(
+      companyToolsPage,
+      target: DVLinkTarget.sameTab,
+      preview: DVLinkPreview.none,
+      semanticLabel: label,
+      child: DVText('© ${DateTime.now().year} SigmaDev Digital Ltd').modifier(
+        DVModifier().fontSize(13).color(colors.onSurfaceVariant).decoration(TextDecoration.underline).tooltip(label),
+      ),
+    ),
+    const DVModifier().paddingSymmetric(vertical: 2).align(Alignment.center),
   );
 }
