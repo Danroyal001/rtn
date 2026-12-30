@@ -54,7 +54,7 @@ Widget _signInScreen(BuildContext context) {
   final bool wide = width >= 880;
   final List<Widget> form = <Widget>[
     if (!wide) DVBox(DVBox.image(DVAsset.icon, alt: 'RTN logo', width: 56, height: 56), const DVModifier().align(Alignment.centerLeft)),
-    const PageTitle('Sign in to MyRTN', subtitle: 'Your balance, data, recharges and more, for your RTN line.'),
+    const PageTitle('Sign in to MyRTN', subtitle: 'Check your balance and data, buy bundles and recharge your RTN line.'),
     Panel(<Widget>[
       if (waiting == null) ...<Widget>[
         Field(
@@ -105,7 +105,7 @@ Widget _signInScreen(BuildContext context) {
       ],
       if (problem.value.isNotEmpty) Notice(problem.value),
     ]),
-    const DVText('Signing in uses your number only: no password. RTN will never ask you for your code.')
+    const DVText('You sign in with your number only. There is no password. RTN will never ask you for your code.')
         .modifier(const DVModifier().fontSize(13).color(colors.onSurfaceVariant)),
   ];
   final Widget formColumn = DVBox.list(form, spacing: 16, crossAlign: DVCrossAlign.stretch);
@@ -147,7 +147,7 @@ Widget _smsFromRtn(BuildContext context) {
     <Widget>[
       if (wide) DVBox.image(DVAsset.icon, alt: 'RTN logo', width: 64, height: 64),
       if (wide)
-        DVText('Your number is your key.').modifier(
+        DVText('No password needed.').modifier(
           const DVModifier().fontSize(38).lineHeight(1.1).letterSpacing(-0.8).fontWeight(FontWeight.w800),
         ),
       DVBox.list(
@@ -173,7 +173,7 @@ Widget _smsFromRtn(BuildContext context) {
             .border(Border.all(color: RtnColors.tealLight.withValues(alpha: 0.35))),
       ),
       DVText(
-        'Demo network: sign in as any line from 0999 000 0001 to 0999 000 0050. There is no real SMS, '
+        'This is a demo network. Sign in as any line from 0999 000 0001 to 0999 000 0050. No real SMS is sent, '
         'so the code shows on this page.',
       ).modifier(DVModifier().fontSize(14).lineHeight(1.5).color(colors.onSurfaceVariant)),
       const TextLink(DVRoutes.index, 'What MyRTN does', tooltip: 'Back to the MyRTN front page'),

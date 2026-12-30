@@ -45,14 +45,14 @@ void main() {
         for (final String code in <String>['*123#', '*123*1#', '*312#', '*303#', '*555*PIN#']) {
           expect(find.text(code, skipOffstage: false), findsOneWidget, reason: code);
         }
-        expect(find.text('No data? Dial a code', skipOffstage: false), findsOneWidget);
+        expect(find.text('Dial a code when you have no data', skipOffstage: false), findsOneWidget);
         // One way in; the console and privacy stay as quiet links.
         expect(linksTo(tester, DVRoutes.signin), hasLength(2));
         expect(linksTo(tester, DVRoutes.operator), isNotEmpty);
         expect(linksTo(tester, DVRoutes.privacy), isNotEmpty);
         // Not the old eight-card grid.
         expect(find.text('Balance and data meter', skipOffstage: false), findsNothing);
-        expect(find.textContaining('not affiliated with any mobile operator', skipOffstage: false), findsOneWidget);
+        expect(find.textContaining('not linked to any mobile operator', skipOffstage: false), findsOneWidget);
       });
     }
   }

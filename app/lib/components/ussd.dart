@@ -52,7 +52,7 @@ Widget _ussdScreen(BuildContext context) {
   final UssdReply? shown = screen.value;
   final bool waiting = session.value.isNotEmpty;
   return Screen(<Widget>[
-    const PageTitle('USSD', subtitle: 'RTN\'s menus as your phone shows them. Dial *123# to start.'),
+    const PageTitle('USSD', subtitle: 'RTN\'s menus, the same as on your phone. Dial *123# to start.'),
     DVBox.list(
       <Widget>[
         DVText(shown == null ? 'Ready' : (shown.end ? 'Session ended' : 'Reply to continue'))
