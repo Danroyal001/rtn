@@ -8,7 +8,7 @@ import '../dartvel_client/dartvel_client.dart';
 const List<(String, String)> privacySections = <(String, String)>[
   (
     'Who runs it',
-    'MyRTN and the RTN demo network are run by SigmaDev Digital (business name BN 8969161, Nigeria). '
+    'MyRTN and the RTN demo network are run by SigmaDev Digital Ltd (RC 10022687, Nigeria). '
         'RTN is an open-source demo. It is not a real mobile network and is not linked to any mobile operator.',
   ),
   (
